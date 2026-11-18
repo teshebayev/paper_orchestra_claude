@@ -1,0 +1,17 @@
+# LaTeX build artefacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+**/paper/build/
+__pycache__/
+# heavy raw results stay out of git
+projects/*/results/**/*.pt
+projects/*/results/**/*.ckpt
+projects/*/results/**/*.mp4
+# research projects stay local (setup only in git)
+projects/*
+!projects/.gitkeep

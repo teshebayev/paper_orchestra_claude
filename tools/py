@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Python interpreter for figure scripts (needs matplotlib + numpy).
+# Order: $PO_PYTHON -> python3 on PATH if it has matplotlib -> lerobot conda env.
+if [[ -n "${PO_PYTHON:-}" ]]; then exec "$PO_PYTHON" "$@"; fi
+if python3 -c "import matplotlib, numpy" 2>/dev/null; then exec python3 "$@"; fi
+for cand in "$HOME/miniforge3/envs/lerobot/bin/python" "$HOME/miniforge3/envs/po/bin/python"; do
+  [[ -x "$cand" ]] && "$cand" -c "import matplotlib, numpy" 2>/dev/null && exec "$cand" "$@"
+done
+echo "no python with matplotlib found; set PO_PYTHON or: conda create -n po python=3.11 matplotlib numpy pandas requests" >&2
+exit 1
